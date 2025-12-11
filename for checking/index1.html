@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Neha! 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--primary:#ff69b4;
+--secondary:#8a2be2;
+--bg:#1a001a;
+--text:#fff;
+--neon:#ff69b4;
+--btn-neon:#ff00ff;
+--gift-shadow:0 10px 30px rgba(255,105,180,0.6);
+}
+
+body{
+margin:0; padding:0;
+font-family:'Quicksand',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* Full-page section */
+.full-page-section{
+position:absolute; top:0; left:0; width:100vw; height:100vh;
+display:flex; justify-content:center; align-items:center;
+transition:opacity 0.5s ease-in-out;
+z-index:10;
+}
+
+/* Neon content box */
+.content-box{
+background:rgba(0,0,0,0.6);
+border:2px solid var(--neon);
+box-shadow:0 0 20px var(--neon),0 0 40px var(--secondary);
+border-radius:20px;
+padding:40px;
+text-align:center;
+max-width:900px;
+width:90%;
+transition:transform 0.5s ease;
+}
+
+/* Headings neon */
+h1,h2{
+font-family:'Pacifico',cursive;
+font-size:3em;
+color:var(--primary);
+text-shadow:0 0 5px var(--neon),0 0 10px var(--secondary),0 0 20px var(--neon);
+}
+
+/* Buttons neon */
+.next-btn{
+background-color:transparent;
+color:var(--btn-neon);
+border:2px solid var(--btn-neon);
+padding:12px 30px;
+border-radius:30px;
+font-size:1.2em;
+cursor:pointer;
+transition:0.3s all;
+text-shadow:0 0 5px var(--btn-neon);
+}
+.next-btn:hover{
+box-shadow:0 0 20px var(--btn-neon),0 0 40px var(--primary);
+transform:scale(1.1);
+}
+
+/* Cat */
+#character-container{
+position:fixed; bottom:20px; right:20px;
+width:120px; text-align:center; z-index:1000;
+}
+#cute-character{width:100px; border-radius:50%; animation:floating 3s ease-in-out infinite alternate;}
+#dialogue-box{
+background:rgba(0,0,0,0.7); border:2px solid var(--primary);
+padding:10px; border-radius:15px;
+position:absolute; bottom:110px; right:0; width:180px; font-size:0.9em;
+box-shadow:0 0 10px var(--neon);
+}
+
+/* Floating animation */
+@keyframes floating{
+0%{transform:translateY(0px);}
+100%{transform:translateY(-15px);}
+}
+
+/* Gift boxes 3D */
+#gift-box-container{
+display:grid; grid-template-columns:repeat(4,1fr);
+gap:20px; margin-top:30px;
+}
+.gift-box{
+background:var(--primary);
+color:#fff;
+padding:30px;
+border-radius:20px;
+cursor:pointer;
+font-weight:bold;
+font-size:1.2em;
+text-align:center;
+border:2px solid #fff;
+box-shadow:var(--gift-shadow);
+transition:transform 0.4s ease, box-shadow 0.3s ease;
+transform-style:preserve-3d;
+}
+.gift-box:hover{
+transform:rotateY(15deg) rotateX(10deg) scale(1.1);
+box-shadow:0 20px 50px rgba(255,105,180,0.8);
+}
+.gift-box.hidden{opacity:0; transform:scale(0.5); transition:all 0.5s ease;}
+
+/* Photo gallery */
+.photo-frame{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+margin-top:30px;
+}
+.photo-frame img{
+width:100%; border:3px solid var(--neon);
+border-radius:15px;
+box-shadow:0 0 20px var(--primary);
+transition:transform 0.3s ease;
+}
+.photo-frame img:hover{
+transform:scale(1.05);
+}
+
+/* Countdown */
+#countdown-timer{
+font-size:3em; margin-top:20px; color:var(--btn-neon);
+text-shadow:0 0 10px var(--btn-neon);
+}
+
+/* Confetti */
+.confetti{
+position:fixed; top:-10px; border-radius:50%; z-index:9999;
+animation:fall 5s linear forwards;
+}
+@keyframes fall{
+0%{transform:translateY(0) rotate(0deg);opacity:1;}
+100%{transform:translateY(100vh) rotate(720deg);opacity:0;}
+}
+
+/* Responsive */
+@media(max-width:768px){
+.photo-frame{grid-template-columns:repeat(2,1fr);}
+#dialogue-box{width:140px; bottom:90px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Music Page -->
+<section id="music-page" class="full-page-section">
+<div class="content-box">
+<h1>Turn on Music 🎶</h1>
+<button class="next-btn" onclick="playMusic()">Play Music & Start</button>
+</div>
+</section>
+
+<!-- Countdown Page -->
+<section id="countdown-page" class="full-page-section" style="opacity:0;display:none;">
+<div class="content-box">
+<h1>Birthday Countdown 🎂</h1>
+<div id="countdown-timer">Loading...</div>
+</div>
+</section>
+
+<!-- Cat Intro -->
+<section id="cat-intro-page" class="full-page-section" style="opacity:0;display:none;">
+<div class="content-box">
+<h1>Hi Neha! 💖</h1>
+<p>Cat bol rahi hai: "Mai aapke boyfriend dwara banayi gayi guide hu!"</p>
+<button class="next-btn" onclick="showGiftPage()">Start Surprise!</button>
+</div>
+</section>
+
+<!-- Gift Boxes -->
+<section id="gift-page" class="full-page-section" style="opacity:0;display:none;">
+<div class="content-box">
+<h1>Mystery Gift Boxes 🎁</h1>
+<div id="gift-box-container">
+<div class="gift-box" onclick="selectBox(this)">Box 1</div>
+<div class="gift-box" onclick="selectBox(this)">Box 2</div>
+<div class="gift-box" onclick="selectBox(this)">Box 3</div>
+<div class="gift-box" onclick="selectBox(this)">Box 4</div>
+</div>
+<div id="gift-reveal" style="display:none; margin-top:20px;">
+<img id="gift-img" src="payal.jpeg" style="width:150px;border-radius:15px;box-shadow:0 0 20px var(--primary);">
+<p>Surprise! Ye payal tumhare liye 💖</p>
+<button class="next-btn" onclick="showPhotoGallery()">Next</button>
+</div>
+</div>
+</section>
+
+<!-- Photo Gallery -->
+<section id="photo-gallery-page" class="full-page-section" style="opacity:0;display:none;">
+<div class="content-box">
+<h1>Photos of Neha 📸</h1>
+<div id="photo-frame" class="photo-frame"></div>
+<button class="next-btn" onclick="nextPhotos()">Next Photos</button>
+</div>
+</section>
+
+<!-- Video & Final Message -->
+<section id="video-final-page" class="full-page-section" style="opacity:0;display:none;">
+<div class="content-box">
+<h1>Special Video for You 🎬</h1>
+<video width="100%" controls autoplay>
+    <video src="videoplayback.mp4.mp4" autoplay loop muted></video>
+    <h1>video play ker lena autoplay kaam nhi ker raha</h1>
+<source src="videoplayback.mp4.mp4" type="video/mp4" >
+Your browser does not support the video tag.
+</video>
+<p style="margin-top:20px; font-size:1.5em;">Happy Birthday Neha! Enjoy your day 💖🎉</p>
+</div>
+</section>
+
+<!-- Cat -->
+<div id="character-container">
+<img id="cute-character" src="cat.gif">
+<div id="dialogue-box"></div>
+</div>
+
+<!-- Music -->
+<audio id="bg-music" src="Saathiya.mp3" loop></audio>
+
+<script>
+// Birthday Date
+const BIRTHDAY_DATE = "Dec 12, 2025 00:00:00";
+
+let bgMusic=document.getElementById('bg-music');
+let countdownInterval;
+let photoIndex=0;
+const photos=["1.jpeg","2.jpeg","3.jpeg","4.jpeg","5.jpeg","6.jpeg","7.jpeg","8.jpeg","9.jpeg","10.jpeg","11.jpeg","12.jpeg","13.jpeg","14.jpeg","15.jpeg","16.jpeg","17.jpeg","18.jpeg","19.jpeg","20.jpeg"];
+
+function playMusic(){
+bgMusic.play();
+document.getElementById('music-page').style.display='none';
+document.getElementById('countdown-page').style.display='flex';
+document.getElementById('countdown-page').style.opacity='1';
+startCountdown();
+}
+
+function startCountdown(){
+const countdownTimer=document.getElementById('countdown-timer');
+countdownInterval=setInterval(()=>{
+let now=new Date().getTime();
+let target=new Date(BIRTHDAY_DATE).getTime();
+let distance=target-now;
+if(distance<0){clearInterval(countdownInterval);countdownTimer.innerHTML="Birthday aa gaya! 🎉";setTimeout(showCatIntro,2000);return;}
+let days=Math.floor(distance/(1000*60*60*24));
+let hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+let minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+let seconds=Math.floor((distance%(1000*60))/1000);
+countdownTimer.innerHTML=days+"D "+hours+"H "+minutes+"M "+seconds+"S";
+},1000);
+}
+
+function showCatIntro(){
+document.getElementById('countdown-page').style.opacity='0';
+setTimeout(()=>{
+document.getElementById('countdown-page').style.display='none';
+document.getElementById('cat-intro-page').style.display='flex';
+document.getElementById('cat-intro-page').style.opacity='1';
+},500);
+}
+
+function showGiftPage(){
+document.getElementById('cat-intro-page').style.opacity='0';
+setTimeout(()=>{
+document.getElementById('cat-intro-page').style.display='none';
+document.getElementById('gift-page').style.display='flex';
+document.getElementById('gift-page').style.opacity='1';
+},500);
+}
+
+function selectBox(box){
+Array.from(document.querySelectorAll('.gift-box')).forEach(b=>b.onclick=null);
+Array.from(document.querySelectorAll('.gift-box')).forEach(b=>{if(b!==box)b.classList.add('hidden');});
+setTimeout(()=>{
+document.getElementById('gift-box-container').style.display='none';
+document.getElementById('gift-reveal').style.display='block';
+startConfetti(50);
+},500);
+}
+
+// Photo gallery
+function showPhotoGallery(){
+document.getElementById('gift-page').style.opacity='0';
+setTimeout(()=>{
+document.getElementById('gift-page').style.display='none';
+document.getElementById('photo-gallery-page').style.display='flex';
+document.getElementById('photo-gallery-page').style.opacity='1';
+loadPhotos();
+},500);
+}
+function loadPhotos(){
+const frame=document.getElementById('photo-frame');
+frame.innerHTML='';
+for(let i=photoIndex;i<photoIndex+4 && i<photos.length;i++){
+let img=document.createElement('img');img.src=photos[i];frame.appendChild(img);
+}
+}
+function nextPhotos(){photoIndex+=4;if(photoIndex>=photos.length){photoIndex=0;showVideoFinal();}else{loadPhotos();}}
+
+// Video & Final
+function showVideoFinal(){
+document.getElementById('photo-gallery-page').style.opacity='0';
+setTimeout(()=>{
+document.getElementById('photo-gallery-page').style.display='none';
+document.getElementById('video-final-page').style.display='flex';
+document.getElementById('video-final-page').style.opacity='1';
+},500);
+}
+
+// Confetti
+function startConfetti(count){const colors=['#ff69b4','#ff8c00','#f0a','#ffe7e7','#8a2be2'];for(let i=0;i<count;i++){const c=document.createElement('div');c.classList.add('confetti');c.style.left=Math.random()*100+'vw';c.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];c.style.width=c.style.height=Math.random()*10+5+'px';c.style.animationDuration=Math.random()*2+3+'s';document.body.appendChild(c);c.addEventListener('animationend',()=>c.remove());}}
+</script>
+
+</body>
+</html>

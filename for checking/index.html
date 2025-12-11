@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love! 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #ff69b4; /* Hot Pink */
+            --secondary-bg: #ffe7e7; /* Light Background */
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--secondary-bg);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden; 
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        /* Full screen slide pages for initial sequence */
+        .full-page-section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--secondary-bg);
+            z-index: 10;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        /* --- SLIDER STRUCTURE (For final pages) --- */
+        #main-slider {
+            display: flex;
+            width: 300vw; 
+            height: 100vh;
+            transition: transform 0.6s ease-in-out; 
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: none; 
+        }
+
+        .slide-page {
+            width: 100vw;
+            height: 100vh;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .content-box {
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            max-width: 650px;
+            width: 90%;
+            text-align: center;
+            transition: transform 0.5s ease;
+        }
+
+        .birthday-heading, .final-heading {
+            font-family: 'Pacifico', cursive;
+            font-size: 3em;
+            color: var(--primary-pink);
+            text-shadow: 2px 2px #f0a;
+        }
+
+        /* --- CHARACTER STYLING (Fixed to the side) --- */
+        #character-container {
+            position: fixed;
+            bottom: 20px; 
+            right: 20px;
+            z-index: 1000;
+            width: 120px;
+            text-align: center;
+        }
+
+        #cute-character {
+            width: 100px;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            animation: floating 3s ease-in-out infinite alternate;
+        }
+
+        #dialogue-box {
+            background-color: #fff;
+            border: 3px solid var(--primary-pink);
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            font-size: 0.9em;
+            margin-top: 15px;
+            position: absolute;
+            bottom: 110px;
+            right: 0;
+            white-space: normal;
+            width: 150px;
+        }
+        
+        /* --- General Content Styling --- */
+        .next-btn {
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: background-color 0.3s, transform 0.1s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .next-btn:hover {
+            background-color: #f04f9b;
+            transform: scale(1.05);
+        }
+
+        .feedback-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 999;
+            background-color: #8a2be2;
+            display: none; 
+        }
+        
+        .special-message {
+            font-size: 1.2em;
+            line-height: 1.6;
+            background-color: #fff0f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* --- Animations --- */
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-10px); }
+        }
+        
+        /* --- QUIZ & GIFT Styling --- */
+        .game-box {
+            background: linear-gradient(135deg, #fff0f5, #f0f8ff);
+            border: 5px solid var(--primary-pink);
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.4);
+        }
+
+        .game-heading {
+            color: #8a2be2;
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5em;
+        }
+        
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-button, #romantic-input, #cafe-input {
+            background-color: #fff;
+            color: var(--text-color);
+            border: 2px solid #ccc;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            width: 100%;
+        }
+        
+        #romantic-input, #cafe-input {
+            text-align: center;
+        }
+
+        .option-button:hover:not(:disabled) {
+            border-color: var(--primary-pink);
+            background-color: #fff7fa;
+        }
+
+        /* Feedback Colors */
+        .option-button.correct {
+            background-color: #90ee90;
+            border-color: #3cb371;
+            pointer-events: none;
+        }
+
+        .option-button.incorrect {
+            background-color: #ffb6c1;
+            border-color: #dc143c;
+            pointer-events: none;
+        }
+
+        /* --- GIFT BOX STYLING --- */
+        #gift-box-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .gift-box {
+            background-color: var(--primary-pink);
+            color: white;
+            padding: 20px 10px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            border: 4px solid #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            opacity: 1;
+        }
+        
+        .gift-box.hidden {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        #gift-reveal-content {
+            margin-top: 30px;
+            transition: opacity 0.5s;
+        }
+        
+        #gift-image {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* --- PHOTO FRAME STYLING --- */
+        .photo-frame {
+            position: relative;
+            background-color: #fff;
+            border: 10px solid var(--primary-pink);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            margin: 0 auto;
+            max-width: 350px;
+            height: 400px;
+            overflow: hidden;
+        }
+        
+        #photo-container {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: background-image 1s ease-in-out;
+        }
+        
+        .cat-overlay {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 80px;
+            height: 80px;
+            background-image: url('cat.gif');
+            background-size: cover;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+        
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 768px) {
+            .game-heading {
+                font-size: 2em;
+            }
+            .content-box {
+                padding: 20px;
+            }
+            #countdown-timer {
+                font-size: 3em !important;
+            }
+            #gift-box-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            #character-container {
+                width: 90px;
+                right: 5px;
+            }
+            #dialogue-box {
+                font-size: 0.8em;
+                width: 130px;
+                bottom: 90px;
+            }
+            .feedback-btn {
+                bottom: 5px;
+                left: 5px;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="bg-music" loop>
+   <source src="Saathiya.mp3" type="audio/mp3"></audio>
+    
+       
+        Your browser does not support the audio element.
+    </audio>
+    
+    <section id="countdown-page" class="full-page-section">
+        <div class="content-box game-box" style="background: linear-gradient(135deg, #fff, #ffe7e7);">
+            <h1 class="game-heading">Birthday Countdown! 🎂</h1>
+            <p class="game-instruction">Tumhari Birthday Special Hone Wali Hai! Wait Karo... Cat Guide Bas Aa Rahi Hai!</p>
+            <div id="countdown-timer" style="font-size: 4em; font-family: 'Pacifico', cursive; color: var(--primary-pink);">Loading...</div>
+        </div>
+    </section>
+
+    <section id="cat-intro-page" class="full-page-section" style="opacity: 0; display: none; z-index: 11;">
+        <div class="content-box game-box">
+            <h1 class="game-heading">Hi My Love, Neha! 👋</h1>
+            <p class="game-instruction">
+                Cat (🐈) bol rahi hai: **"Mai aapke Boyfriend dwara banayi gayi ek guide hu jo aapke is surprise ko special banane aayi hu! Chalo, shuru karte hain!"**
+            </p>
+            <button class="next-btn" onclick="showQuizPage()">Start The Adventure!</button>
+        </div>
+    </section>
+    
+    <section id="quiz-page" class="full-page-section" style="opacity: 0; display: none; z-index: 12;">
+        <div class="content-box game-box">
+            <h2 id="question-text">Quiz Loading...</h2>
+            <div id="options-container" class="options-grid">
+            </div>
+            <p id="feedback-text" class="feedback-text"></p>
+            <button id="next-q-btn" class="next-btn" style="display:none;">Next</button>
+        </div>
+    </section>
+    
+    <section id="gift-reveal-page" class="full-page-section" style="opacity: 0; display: none; z-index: 13;">
+        <div class="content-box game-box" style="max-width: 900px;">
+            <h1 class="game-heading">Mystery Gift Boxes! 🎁</h1>
+            <p id="gift-intro-text" class="game-instruction">Tumne Quiz jeet liya! Ab in **4 Boxes** mein se **koi ek** chuno jismein tumhara gift chhupa hai! Baaki ke boxes ka secret tumhein nahi pata chalega! 😉</p>
+            <div id="gift-box-container">
+                <div class="gift-box" data-gift="box1" onclick="selectBox(this)">Box 1</div>
+                <div class="gift-box" data-gift="box2" onclick="selectBox(this)">Box 2</div>
+                <div class="gift-box" data-gift="box3" onclick="selectBox(this)">Box 3</div>
+                <div class="gift-box" data-gift="box4" onclick="selectBox(this)">Box 4</div>
+            </div>
+            
+            <div id="gift-reveal-content" style="display: none;">
+                <img id="gift-image" src="payal.jpeg" alt="Payal Gift Photo">
+                <p id="gift-description" class="special-message"></p>
+                <button class="next-btn" onclick="showPhotoFramePage()">Continue to Surprise</button>
+            </div>
+        </div>
+    </section>
+    
+    <section id="photo-frame-page" class="full-page-section" style="opacity: 0; display: none; z-index: 14;">
+        <div class="content-box game-box">
+            <h1 class="game-heading">cat ko mene kuch photo di jisme se 4 photo usne slect ki h ise website ke liye 🖼️</h1>
+            <p id="photo-instruction" class="game-instruction">Cat (🐈) ko tumhari  photos bahut pasand aayi...or mujhe bhi🥰! Next button daba kar baaki photos dekho!</p>
+            
+            <div class="photo-frame">
+                <div id="photo-container" style="background-image: url('image.img.jpeg');"></div>
+                <div class="cat-overlay"></div>
+            </div>
+            
+            <button class="next-btn" onclick="nextPhoto()">Next Photo</button>
+        </div>
+    </section>
+
+    <div id="character-container">
+        <img id="cute-character" src="cat.gif.gif" alt="Cute Animated Cat" style="width: 100%; height: 100%;">
+        <div id="dialogue-box"></div>
+    </div>
+
+    <div id="main-slider" style="display: none; z-index: 10;">
+
+        <section class="slide-page" id="page-video" data-title="Video Dedication 🎬">
+            <div class="content-box">
+                <h2>Tere liye reel bhi add kr diya!</h2>
+                <p>Ager tujhe ye mera chota sa gift acha lge to mujhe bhi gift de diyo jo **reel me dhik raha h**!😍</p>
+                
+                <div class="video-container">
+                    <video width="100%" controls autoplay loop muted>
+                        <source src="videoplayback.mp4.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                
+                <button class="next-btn" onclick="nextPage()">Final Surprise!</button>
+            </div>
+        </section>
+
+        <section class="slide-page" id="page-message" data-title="Happy Birthday! 🎂">
+            <div class="content-box">
+                <h1 class="final-heading">Happy Birthday, My cutie! 🎉</h1>
+                <p class="special-message">
+                    Pata hai, yeh website banane mein meri kitni coding skills ki 'dhajjiyaan' udi hain! Par jab bhi main tumhari photos dekhta tha, mujhe yaad aata tha ki yeh mehnat tumhare liye kuch bhi nahi hai.
+                    Bas **haste rehna, khush rehna, aur jaise ho waise hi rehna—kyunki tum bilkul perfect ho.**
+                    <br><br>
+                    I love you so much,
+                    <br>
+                    Tumhara pati &#x1f60a;
+                </p>
+                <p class="signature">Always and forever yours,<br>Tumhara MANNU😊</p>
+                <button class="next-btn" onclick="nextPage()">Next Step! (Cat Guide)</button>
+            </div>
+        </section>
+        
+        <section class="slide-page" id="page-cafe" data-title="Cafe Question">
+            <div class="content-box game-box">
+                <h1 class="final-heading">Final Sawal Cat Ki Taraf Se! 🤔</h1>
+                <p class="game-instruction">
+                    **Cat:** "Tumhara BF bahut bhookha hai samjh rahi ho na 😁! wo tumhe khana chatha h Jaldi se batao, **aap cafe mein kab jaa rahe ho usse milne?** Date aur time type karke batao!"
+                </p>
+                
+                <input type="text" id="cafe-input" placeholder="Date, Time, aur Cafe ka naam likhein..." class="next-btn" style="text-align: left;">
+                <button class="next-btn" onclick="submitCafeAnswer()">Submit Answer</button>
+                
+                <p id="cafe-feedback" style="margin-top: 15px; font-weight: bold;"></p>
+                
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSefleY2U_7tLDaKtuSbfHD1JpupJ0757qVzesQjw5hJ4S9z5Q/viewform?usp=sharing&ouid=101729744847281675541" target="_blank" class="next-btn" id="final-feedback-btn" style="display:none; background-color: #8a2be2;">
+                    Final Feedback Do!
+                </a>
+            </div>
+        </section>
+    </div>
+    
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSefleY2U_7tLDaKtuSbfHD1JpupJ0757qVzesQjw5hJ4S9z5Q/viewform?usp=sharing&ouid=101729744847281675541" target="_blank" class="next-btn feedback-btn">
+        Feedback Link
+    </a>
+
+    <script>
+        // ====================================================================
+        // 1. CONFIGURATION (Yahan Se Values Change Karein)
+        // ====================================================================
+
+        // *************** VVVVV IMPORTANT VVVVV ***********************
+        // Target date aur time jahan tak countdown chalana hai.
+        // FORMAT: Month Day, Year Hour:Minute:Second (e.g., "Dec 25, 2025 10:00:00")
+        
+        // *************** ^^^^^ IMPORTANT ^^^^^ ***********************
+        
+        // **B. QUIZ QUESTIONS**
+        const quizQuestions = [
+            // GK Question 1 (Multiple Choice)
+            {
+                question: "GK Sawal #1: Bharat ki rajdhani kya hai?",
+                options: ["Mumbai", "Delhi", "Kolkata", "Chennai"],
+                answer: "Delhi",
+                type: "mcq"
+            },
+            // GK Question 2 (Multiple Choice)
+            {
+                question: "GK Sawal #2: Surya kis disha mein ugta hai?",
+                options: ["Paschim", "Uttar", "Poorv", "Dakshin"],
+                answer: "Poorv",
+                type: "mcq"
+            },
+            // Romantic Question (Typing/Input)
+            {
+                question: "Romantic Sawal: Tumhe kab pata chala ki main tumhe pasand karta hu?",
+                options: [], 
+                answer: "Input", 
+                type: "input"
+            }
+        ];
+        
+        // **C. GIFT REVEAL DETAILS**
+        const GIFT_DETAILS = {
+            name: "Silver Payal 💖",
+            image: "payal.jpeg", 
+            description: "Surprise! Yeh payal tumhare liye ek chota sa tohfa hai, jo tumhe har birthday par meri yaad dilayega. Tum hamesha mere dil ke sabse kareeb rahogi! I love you! 🥰"
+        };
+        
+        // **D. PHOTO FRAME FILES**
+        // Ensure that the file names include the correct extensions (e.g., .jpeg, .jpg)
+        const PHOTO_FILES = [
+            "image.img.jpeg",
+            "image2.img.jpeg",
+            "image3.img.jpeg",
+            "image4.jpeg"
+        ];
+
+
+        // ====================================================================
+        // 2. GLOBAL VARIABLES & UTILITIES
+        // ====================================================================
+
+        let currentPage = 0; // 0=Video, 1=Message, 2=Cafe
+        const totalSlides = 3; 
+        let currentPhotoIndex = 0;
+        let currentQuestionIndex = 0;
+        let userScore = 0;
+        const dialogueBox = document.getElementById('dialogue-box');
+        const bgMusic = document.getElementById('bg-music');
+        const slider = document.getElementById('main-slider');
+        
+        const dialogues = {
+            intro: "Mai aapke Boyfriend dwara banayi gayi ek guide hu! Chalo, shuru karte hain!",
+            quizStart: "Ab mera challenge jeet kar dikhao! All the best! 😊",
+            giftIntro: "Bahut badhiya! Ab in boxes mein se ek chuno aur apna gift dekho!",
+            photoIntro: "Aww, kitni pyaari photo hai tumhari! Next button daba kar baaki photos dekho! 😉",
+            video: "ager mera ye gift pasand aaye to mujhe bhi ese thanks bol skti h 😉!",
+            finalMsg: "Ab is dil se likhe hue message ko padho! ❤️",
+            cafe: "Chal! Ab date/time type karke bata aur feedback de! Bye-Bye! 👋"
+        };
+
+        // Function to update the cat's dialogue
+        function updateDialogue(key) {
+            dialogueBox.innerHTML = dialogues[key];
+        }
+
+        // ====================================================================
+        // 3. FLOW MANAGEMENT
+        // ====================================================================
+
+        // --- COUNTDOWN LOGIC ---
+        // ====================================================================
+// 1. CONFIGURATION (Yahan Se Values Change Karein)
+// ====================================================================
+
+// *************** VVVVV IMPORTANT VVVVV ***********************
+// Target date aur time jahan tak countdown chalana hai.
+// **ABHI KE SAMAY SE THEEK 3 MINUTE BAAD SET KIYA GAYA HAI**
+// Date: November 18, 2025 at 23:50:00 IST
+const BIRTHDAY_DATE = "Nov 19, 2025 :11:22:00 ";
+// *************** ^^^^^ IMPORTANT ^^^^^ ***********************
+
+// **B. QUIZ QUESTIONS** (Yahan baaki configuration hai, main sirf date ke upar wala hissa de raha hoon)
+// ...
+// ...
+// ...
+
+function startCountdown() {
+    const targetDate = new Date(BIRTHDAY_DATE).getTime();
+    const countdownTimer = document.getElementById('countdown-timer');
+
+    const x = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownTimer.innerHTML = days + "D " + hours + "H " + minutes + "M " + seconds + "S ";
+
+        if (distance < 0) {
+            clearInterval(x);
+            countdownTimer.innerHTML = "Jaldi Karo, Birthday Aa Gaya! 🎉";
+            setTimeout(showCatIntro, 2000);
+        }
+    }, 1000);
+}
+
+        // --- CAT INTRO LOGIC ---
+        function showCatIntro() {
+            document.getElementById('countdown-page').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('countdown-page').style.display = 'none';
+                document.getElementById('cat-intro-page').style.display = 'flex';
+                updateDialogue('intro');
+                bgMusic.play().catch(error => { console.log("Music play failed."); });
+                setTimeout(() => {
+                    document.getElementById('cat-intro-page').style.opacity = '1';
+                }, 10);
+            }, 500);
+        }
+
+        // --- QUIZ LOGIC ---
+        function showQuizPage() {
+            document.getElementById('cat-intro-page').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('cat-intro-page').style.display = 'none';
+                document.getElementById('quiz-page').style.display = 'flex';
+                updateDialogue('quizStart');
+                setTimeout(() => {
+                    document.getElementById('quiz-page').style.opacity = '1';
+                    loadQuestion();
+                }, 10);
+            }, 500);
+        }
+        
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackText = document.getElementById('feedback-text');
+        const nextQButton = document.getElementById('next-q-btn');
+
+        function loadQuestion() {
+            if (currentQuestionIndex < quizQuestions.length) {
+                const q = quizQuestions[currentQuestionIndex];
+                
+                questionText.innerHTML = (currentQuestionIndex + 1) + ". " + q.question;
+                optionsContainer.innerHTML = '';
+                feedbackText.innerHTML = '';
+                nextQButton.style.display = 'none';
+
+                if (q.type === 'mcq') {
+                    q.options.forEach(option => {
+                        const button = document.createElement('button');
+                        button.classList.add('option-button');
+                        button.innerText = option;
+                        button.onclick = () => checkAnswer(button, option, q.answer);
+                        optionsContainer.appendChild(button);
+                    });
+                } else if (q.type === 'input') {
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.id = 'romantic-input';
+                    input.placeholder = 'Apna jawab yahan type karein...';
+                    optionsContainer.appendChild(input);
+                    
+                    const submitBtn = document.createElement('button');
+                    submitBtn.classList.add('next-btn');
+                    submitBtn.innerText = 'Submit Answer';
+                    submitBtn.onclick = () => checkRomanticAnswer(input.value);
+                    optionsContainer.appendChild(submitBtn);
+                }
+            } else {
+                showQuizResult();
+            }
+        }
+        
+        function checkAnswer(button, selectedOption, correctAnswer) {
+            Array.from(optionsContainer.children).forEach(btn => btn.disabled = true);
+            const isCorrect = selectedOption.toLowerCase() === correctAnswer.toLowerCase();
+            
+            if (isCorrect) {
+                button.classList.add('correct');
+                feedbackText.innerHTML = "Sahi jawab! 🥰";
+                userScore++;
+            } else {
+                button.classList.add('incorrect');
+                const correctBtn = Array.from(optionsContainer.children).find(btn => btn.innerText.toLowerCase() === correctAnswer.toLowerCase());
+                if (correctBtn) correctBtn.classList.add('correct');
+                feedbackText.innerHTML = "Galat! Koi baat nahi! 😅";
+            }
+            
+            nextQButton.style.display = 'block';
+            nextQButton.onclick = () => {
+                currentQuestionIndex++;
+                loadQuestion();
+            };
+        }
+        
+        function checkRomanticAnswer(answer) {
+            console.log("-----------------------------------------");
+            console.log(`Neha ka Romantic Answer: "${answer}"`);
+            console.log("-----------------------------------------");
+            
+            feedbackText.innerHTML = "Thank You! Tumhara jawab mere BF tak pahunch gaya! 😉";
+            
+            document.getElementById('romantic-input').disabled = true;
+            Array.from(optionsContainer.children).find(btn => btn.innerText === 'Submit Answer').disabled = true;
+            
+            showQuizResult();
+        }
+
+        function showQuizResult() {
+            questionText.innerHTML = `Challenge Poora Hua! Tumhara Score: ${userScore}/${quizQuestions.length - 1} (GK Scores)`; 
+            optionsContainer.innerHTML = '';
+            feedbackText.innerHTML = `Waah! Tumne bahut ache se ye game khela! Ab Gift ki baari! 💖`;
+
+            const giftBtn = document.createElement('button');
+            giftBtn.classList.add('next-btn');
+            giftBtn.innerText = 'Go to Gift Boxes! 🎁';
+            giftBtn.onclick = showGiftRevealPage;
+            optionsContainer.appendChild(giftBtn);
+        }
+
+
+        // --- GIFT REVEAL LOGIC ---
+        function showGiftRevealPage() {
+            document.getElementById('quiz-page').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('quiz-page').style.display = 'none';
+                document.getElementById('gift-reveal-page').style.display = 'flex';
+                updateDialogue('giftIntro');
+                setTimeout(() => {
+                    document.getElementById('gift-reveal-page').style.opacity = '1';
+                }, 10);
+            }, 500);
+        }
+
+        function selectBox(selectedBox) {
+            Array.from(document.querySelectorAll('.gift-box')).forEach(box => box.onclick = null);
+
+            Array.from(document.querySelectorAll('.gift-box')).forEach(box => {
+                if (box !== selectedBox) {
+                    box.classList.add('hidden');
+                }
+            });
+
+            setTimeout(() => {
+                document.getElementById('gift-box-container').style.display = 'none'; 
+                
+                document.getElementById('gift-description').innerHTML = GIFT_DETAILS.description;
+                document.getElementById('gift-image').src = GIFT_DETAILS.image;
+                document.getElementById('gift-intro-text').innerHTML = `Yay! Tumne ${selectedBox.innerText} chuna! Aur uske andar hai tumhara gift!`;
+
+                const revealContent = document.getElementById('gift-reveal-content');
+                revealContent.style.display = 'block';
+                setTimeout(() => { revealContent.style.opacity = '1'; }, 10);
+            }, 500);
+        }
+
+
+        // --- PHOTO FRAME LOGIC ---
+        function showPhotoFramePage() {
+            document.getElementById('gift-reveal-page').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('gift-reveal-page').style.display = 'none';
+                document.getElementById('photo-frame-page').style.display = 'flex';
+                updateDialogue('photoIntro');
+                setTimeout(() => {
+                    document.getElementById('photo-frame-page').style.opacity = '1';
+                }, 10);
+            }, 500);
+        }
+        
+        function nextPhoto() {
+            currentPhotoIndex++;
+            const photoContainer = document.getElementById('photo-container');
+            const nextBtn = document.querySelector('#photo-frame-page .next-btn');
+
+            if (currentPhotoIndex < PHOTO_FILES.length) {
+                photoContainer.style.backgroundImage = `url('${PHOTO_FILES[currentPhotoIndex]}')`;
+                
+                if (currentPhotoIndex === PHOTO_FILES.length - 1) {
+                    nextBtn.innerText = 'Go to Video Surprise!';
+                }
+            } else {
+                transitionToMainSlider();
+            }
+        }
+
+
+        // --- MAIN SLIDER LOGIC ---
+        function transitionToMainSlider() {
+            document.getElementById('photo-frame-page').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('photo-frame-page').style.display = 'none';
+                document.getElementById('main-slider').style.display = 'flex';
+                updateDialogue('video'); 
+                
+                slider.style.transform = `translateX(0vw)`;
+                
+                startConfettiRain(100);
+                
+                document.querySelector('#page-video video').play();
+
+            }, 500);
+        }
+
+        function nextPage() {
+            if (currentPage < totalSlides - 1) {
+                currentPage++;
+                slider.style.transform = `translateX(-${currentPage * 100}vw)`;
+                
+                if (currentPage === 1) {
+                    updateDialogue('finalMsg');
+                } else if (currentPage === 2) {
+                    updateDialogue('cafe');
+                }
+            } else {
+                document.querySelector('#page-cafe .next-btn').style.display = 'none';
+                document.querySelector('#page-cafe .game-instruction').innerHTML = "Ab bas Feedback do, aur tum free ho! ❤️";
+                updateDialogue('cafe');
+            }
+        }
+        
+        // --- CAFE QUESTION LOGIC ---
+        function submitCafeAnswer() {
+            const answer = document.getElementById('cafe-input').value;
+            const feedbackElement = document.getElementById('cafe-feedback');
+            
+            if (answer.trim() === "") {
+                feedbackElement.innerHTML = "Pehle jawab toh do! 😉";
+                return;
+            }
+
+            // Answer Mannu ke liye console mein capture
+            console.log("-----------------------------------------");
+            console.log(`Neha ka Cafe/Date Jawab: "${answer}"`);
+            console.log("-----------------------------------------");
+            
+            feedbackElement.innerHTML = "Awesome! Jawab mil gaya! Ab yeh final button daba kar Mannu ko Feedback do! 😊";
+            document.getElementById('cafe-input').disabled = true;
+            document.querySelector('#page-cafe .next-btn').style.display = 'none';
+            document.getElementById('final-feedback-btn').style.display = 'inline-block';
+        }
+
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            dialogueBox.innerHTML = "";
+            startCountdown();
+        });
+
+
+        // --- CONFETTI ANIMATION ---
+        function startConfettiRain(count) {
+            const colors = ['#ff69b4', '#ff8c00', '#f0a', '#ffe7e7', '#8a2be2'];
+            
+            if (!document.getElementById('confetti-styles')) {
+                const confettiStyles = document.createElement('style');
+                confettiStyles.id = 'confetti-styles';
+                confettiStyles.innerHTML = `
+                    .confetti {
+                        position: fixed;
+                        top: -10px;
+                        border-radius: 50%;
+                        z-index: 9999;
+                        animation: fall 5s linear forwards;
+                    }
+
+                    @keyframes fall {
+                        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                        100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(confettiStyles);
+            }
+
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.animationDuration = Math.random() * 2 + 3 + 's';
+                confetti.style.opacity = 1;
+
+                document.body.appendChild(confetti);
+
+                confetti.addEventListener('animationend', () => {
+                    confetti.remove();
+                });
+            }
+        }
+    </script>
+</body>
+</html>

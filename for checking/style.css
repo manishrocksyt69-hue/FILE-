@@ -1,0 +1,166 @@
+:root{
+  --bg-1: #0b0b14;
+  --bg-2: #201129;
+  --neon: #ff66cc;
+  --neon-2: #ffb6da;
+  --muted:#dcd6e6;
+  --glass: rgba(255,255,255,0.06);
+  --card-radius: 18px;
+}
+
+/* Reset + base */
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{height:100%; font-family:"Quicksand", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+body{
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(255,102,204,0.06), transparent),
+              linear-gradient(180deg,var(--bg-1) 0%, var(--bg-2) 100%);
+  color: var(--muted);
+  overflow-x:hidden;
+}
+
+/* Full-page sections */
+.full-page-section{
+  position: absolute; top:0; left:0;
+  width:100vw; height:100vh;
+  display:flex; justify-content:center; align-items:center;
+  transition: opacity 360ms ease, transform 360ms ease;
+  padding:20px;
+}
+
+/* Glass Card */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border-radius: var(--card-radius);
+  padding:32px;
+  max-width:920px;
+  box-shadow: 0 10px 36px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Neon text */
+h1,h2{ font-family:'Pacifico', cursive; color:var(--neon); text-shadow:0 0 10px rgba(255,102,204,0.2);}
+.neon{ color:var(--neon); text-shadow:0 0 8px rgba(255,102,204,0.2), 0 0 18px rgba(255,102,204,0.08); }
+
+/* Center text */
+.center{text-align:center;}
+
+/* Buttons */
+.btn{
+  padding:10px 18px;
+  border-radius:999px;
+  background: linear-gradient(90deg,var(--neon),var(--neon-2));
+  color:#111; font-weight:700; border:none; cursor:pointer;
+  box-shadow: 0 8px 30px rgba(255,102,204,0.12), 0 0 18px rgba(255,102,204,0.06) inset;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.btn:active{ transform: translateY(1px) scale(0.995); }
+
+/* Countdown timer */
+#countdown-timer{
+  font-family:'Pacifico'; font-size:3rem;
+  color:var(--neon);
+  text-shadow: 0 0 18px rgba(255,102,204,0.15);
+}
+
+/* Options grid (quiz) */
+.options-grid{ display:flex; flex-direction:column; gap:12px; margin-top:16px; }
+.option-button{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  padding:12px 14px; border-radius:12px; color:#fff; text-align:left; cursor:pointer;
+  transition: all 200ms ease;
+}
+.option-button:hover{ transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.5);}
+.option-button.correct{ background: linear-gradient(90deg,#b2ffdc,#e2ffd6); color:#053; border-color:rgba(0,255,136,0.4);}
+.option-button.incorrect{ background:#ffd6dd; color:#811; }
+
+/* Gift Boxes */
+.gift-box{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px; padding:18px; text-align:center; cursor:pointer;
+  border: 2px solid rgba(255,255,255,0.04); color:#fff; font-weight:700;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 18px rgba(255,102,204,0.06) inset;
+  transition: transform 360ms cubic-bezier(.2,.9,.4,1), opacity 360ms;
+}
+.gift-box:hover{ transform: translateY(-8px) rotateX(6deg); }
+.gift-box.hidden{ opacity:0; transform: scale(0.6); pointer-events:none; }
+
+/* Photos grid (20) */
+.photos-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill,minmax(170px,1fr));
+  gap:16px;
+}
+.photo-card{
+  perspective:900px; position:relative; border-radius:12px;
+}
+.photo-inner{
+  width:100%; height:0; padding-bottom:75%;
+  border-radius:12px; overflow:hidden;
+  background-size:cover; background-position:center;
+  border: 3px solid rgba(255,102,204,0.12);
+  box-shadow: 0 8px 36px rgba(0,0,0,0.6), 0 0 28px rgba(255,102,204,0.04);
+  transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(.2,.9,.4,1), box-shadow 400ms, filter 300ms;
+}
+.photo-card:hover .photo-inner{
+  transform: rotateY(14deg) rotateX(6deg) scale(1.05);
+  box-shadow: 0 18px 68px rgba(0,0,0,0.65), 0 0 40px rgba(255,102,204,0.12);
+  filter: saturate(1.1);
+}
+.photo-number{
+  position:absolute; left:8px; top:8px; z-index:10;
+  background: rgba(0,0,0,0.35); padding:6px 10px; border-radius:999px; color:#fff; font-weight:700;
+  border:1px solid rgba(255,255,255,0.04);
+}
+
+/* Cat guide */
+#character-container{
+  position:fixed; right:18px; bottom:18px; width:140px; z-index:999;
+  display:flex; flex-direction:column; align-items:center; pointer-events:auto;
+}
+#cute-character{
+  width:110px; height:auto; border-radius:50%;
+  box-shadow: 0 10px 30px rgba(255,102,204,0.06);
+  transform-origin:center;
+  animation: catFloat 3200ms ease-in-out infinite alternate;
+  cursor:pointer;
+}
+#dialogue-box{
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  color:#fff; padding:10px 12px; border-radius:12px; font-size:0.88rem;
+  margin-top:10px; border: 1px solid rgba(255,102,204,0.12);
+  text-align:center; min-width:150px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+@keyframes catFloat{ from{transform: translateY(0);} to{transform: translateY(-10px);} }
+
+/* Fireworks & sparks (canvas / div) */
+.spark{
+  position:fixed; width:4px; height:4px; border-radius:50%; z-index:2500;
+}
+.balloon{
+  position:fixed; width:30px; height:40px; border-radius:50% 50% 50% 50%; z-index:1200;
+  animation-name: floatUp; animation-timing-function: ease-in; animation-iteration-count:1;
+}
+@keyframes floatUp{ from{transform:translateY(0);} to{transform:translateY(-120vh);} }
+
+/* Scrollbar & gallery enhancements */
+#photos-wrapper{
+  scrollbar-width: thin;
+  scrollbar-color: var(--neon) rgba(255,255,255,0.05);
+}
+#photos-wrapper::-webkit-scrollbar{ width:8px; }
+#photos-wrapper::-webkit-scrollbar-track{ background:rgba(255,255,255,0.05); }
+#photos-wrapper::-webkit-scrollbar-thumb{ background:var(--neon); border-radius:4px; }
+
+/* Responsive adjustments */
+@media (max-width:900px){
+  .card{ padding:20px; }
+  #gift-box-container{ grid-template-columns: repeat(2, 1fr); }
+  .photos-grid{ grid-template-columns: repeat(2,1fr); gap:12px; }
+}
+@media (max-width:480px){
+  .photos-grid{ grid-template-columns: repeat(2,1fr); gap:10px; }
+  #character-container{ display:none; }
+}
